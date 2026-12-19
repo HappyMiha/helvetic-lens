@@ -2,9 +2,20 @@
 
 ## Five-product catalogue · MV2-002 and MV2-024
 
-Status **IN PROGRESS**. Local validation is separate from production and
-human acceptance. The deployment instructions below the historical heading
-are release evidence only.
+Status **deployed on all five origins**. Human language and accessibility
+review remain open. The historical release below documents an earlier catalogue.
+
+| Product | Production source | Evidence on 19 December 2026 |
+|---|---|---|
+| Monitoring | e2314d3913a0 | Release succeeded, healthy Web and API, public navigation bundle contains all four external destinations |
+| Pharma | ea46acd6fb5b | [Checks](https://github.com/HappyMiha/helveticlens-pharma/actions/runs/50500656248), Sites 115, /guide |
+| Legal | 6ece58d84607 | [Checks](https://github.com/HappyMiha/helveticlens-legal/actions/runs/50500652282), Sites 115, /guide |
+| Legal Feed | 61ea4b7c2a82 | [Checks](https://github.com/HappyMiha/legal-feed/actions/runs/50500659728), Sites 16, / |
+| Finance | c833d3540e80 | Only the public site container was rebuilt, / |
+
+Each client URL returned HTTP 200 with its own non-link current item and four
+fixed public links with no-referrer. Monitoring was verified from the served
+client bundle and local rendering without accessing a private workspace.
 
 [packages/catalog](../packages/catalog) is the source for Monitoring
 (`platform`), Pharma, Legal, Finance and Legal Feed. Monitoring still opens

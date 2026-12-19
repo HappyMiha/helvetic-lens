@@ -35,7 +35,7 @@ function functionBody(source, signature) {
 
 test("daily work exposes five task destinations", () => {
   for (const destination of [
-    "/",
+    "/today",
     "/registry",
     "/impact",
     "/discover",
@@ -192,7 +192,7 @@ test("mobile uses explicit overflow and the same role-filtered route fragments",
   const mobileSource = shell.slice(mobileStart, mobileEnd);
   const moreStart = mobileSource.indexOf("<Dialog open=");
   const primarySource = mobileSource.slice(0, moreStart);
-  for (const destination of ["/", "/registry", "/impact", "/discover"]) {
+  for (const destination of ["/today", "/registry", "/impact", "/discover"]) {
     assert.match(
       primarySource,
       new RegExp(`href=["']${destination.replaceAll("/", "\\/")}["']`),

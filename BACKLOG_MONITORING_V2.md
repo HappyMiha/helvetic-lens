@@ -138,7 +138,7 @@ two independent builds/repositories and verified production URLs. Evidence:
 
 **Native reading themes — 1.23 DONE:** [Complete recorded overview](BACKLOG_MONITORING_V2_RELEASE_HISTORY.md).
 
-**MV2-002/024 IN PROGRESS:** [Five products](docs/PRODUCT_NAVIGATION.md).
+**MV2-002/024:** [Catalogue live](docs/PRODUCT_NAVIGATION.md). [Today route and company page](docs/PLATFORM_ROADMAP.md) IN PROGRESS.
 
 **Shared product navigation — 1.22 DONE:** [Complete recorded overview](BACKLOG_MONITORING_V2_RELEASE_HISTORY.md).
 
@@ -2075,7 +2075,7 @@ production acceptance in [Reading themes](docs/PRODUCT_READING_THEMES.md).
 Existing navigation remains DONE; the broader journey/human gates stay open.
 
 
-**28 September:** Navigation and native Brandbook DONE in 1.22. [Five-product navigation](docs/PRODUCT_NAVIGATION.md) IN PROGRESS. Human and full-page review open.
+**28 September:** Navigation and native Brandbook DONE in 1.22. [Catalogue live](docs/PRODUCT_NAVIGATION.md). Add /today alongside / and keep /monitoring intact. Verify login and filtering.
 
 **Status:** IN PROGRESS · **Priority:** P0 · **Owner:** Product + UX · **Size:** M
 
@@ -3419,7 +3419,7 @@ production acceptance in [Reading themes](docs/PRODUCT_READING_THEMES.md).
 Existing navigation remains DONE; browser/human/language gates stay open.
 
 
-**28 September:** Navigation and native Brandbook DONE in 1.22. [Five-product navigation](docs/PRODUCT_NAVIGATION.md) IN PROGRESS. Human and full-page review open.
+**28 September:** Navigation and native Brandbook DONE in 1.22. [Catalogue live](docs/PRODUCT_NAVIGATION.md). Check five languages and keyboard access on the public product page. Human review open.
 
 **Status:** IN PROGRESS · **Priority:** P0 · **Owner:** UX + Frontend + Language reviewers · **Size:** L
 

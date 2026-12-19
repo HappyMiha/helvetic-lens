@@ -58,7 +58,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   );
   const { syncUserLocale, t } = useI18n();
   const authenticationPage = pathname === "/login";
-  const publicPage = authenticationPage || pathname === "/unsubscribe";
+  const publicPage = authenticationPage || pathname === "/unsubscribe" || pathname === "/company";
 
   useEffect(() => {
     syncUserLocale(data?.authenticated ? data.user?.locale : undefined);
@@ -77,7 +77,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           ? `/organization?invite=${encodeURIComponent(invitation)}`
           : data.onboarding_required
             ? "/onboarding"
-            : "/",
+            : "/today",
       );
     }
   }, [authenticationPage, data, pathname, publicPage, router]);

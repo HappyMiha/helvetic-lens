@@ -149,6 +149,19 @@ const riverReview = c(
 
 export const SECTION_GUIDES: SectionGuide[] = [
   {
+    id: "company",
+    title: "Choose a Helvetic Lens product",
+    purpose: "Compare the public products before opening a workspace.",
+    first: ["Choose Monitoring for your daily feed, or select a specialised product."],
+    data: ["These descriptions are public. No private dossier or financial record appears here."],
+    wait: "Each product opens in this tab and checks its own access requirements.",
+    setup: "You can browse the catalogue without an account. Finance opens its public website.",
+    controls: [
+      c("products", "Choose a product", "Opens the chosen product in this tab.", "Choose the product that fits your work.", "Read / navigate", 'nav[aria-labelledby="product-list"] a'),
+      c("login", "Sign in", "Opens the Monitoring sign-in form or your existing workspace.", "Use this to resume your daily review.", "Read / navigate", 'a[href^="/login"]'),
+    ],
+  },
+  {
     id: "monitoring-profiles",
     title: "Monitoring profiles",
     purpose:
@@ -3024,10 +3037,12 @@ for (const guide of SECTION_GUIDES) {
 }
 
 export const GUIDE_ROUTES: Record<string, string> = {
+  "/company": "company",
   "/influence": "influence",
   "/account": "account",
   "/auction-watch": "auction-watch",
   "/": "today",
+  "/today": "today",
   "/registry": "registry",
   "/discover": "discover",
   "/topics": "topics",

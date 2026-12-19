@@ -44,6 +44,7 @@ export default function LoginPage() {
       new URLSearchParams(window.location.search).get("invite") || "";
     setInvitationToken(token);
     const parameters = new URLSearchParams(window.location.search);
+    if (parameters.get("next") === "/today") setMode("login");
     if (parameters.get("account_deleted") === "1") {
       setAccountDeleted(true);
       setMode("login");
@@ -124,7 +125,7 @@ export default function LoginPage() {
         window.location.assign("/organization");
       } else {
         window.location.assign(
-          result.onboarding_required ? "/onboarding" : "/",
+          result.onboarding_required ? "/onboarding" : "/today",
         );
       }
     } catch (cause) {

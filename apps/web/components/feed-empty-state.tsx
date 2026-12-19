@@ -20,7 +20,7 @@ export function FeedEmptyState({ more, nextHref, filtered, linked }: {
     emptyInterests ? "feedRecovery.interests" : noPacks ? "feedRecovery.sources" :
     interrupted ? "feedRecovery.interrupted" : pending ? "feedRecovery.pending" :
     data?.sources_need_attention ? "feedRecovery.attention" : data?.sources_pending ? "feedRecovery.sync" : "feed.empty";
-  const action = more && nextHref ? [nextHref, "feedRecovery.next"] : linked || filtered ? ["/", "feedRecovery.clear"] :
+  const action = more && nextHref ? [nextHref, "feedRecovery.next"] : linked || filtered ? ["/today", "feedRecovery.clear"] :
     emptyInterests ? ["/onboarding", "gettingStarted.title"] : ["feedRecovery.sources", "feedRecovery.attention", "feedRecovery.sync"].includes(reason) ? ["/sources#source-packs", "gettingStarted.sources"] :
     ["/topics", "feedRecovery.review"];
   const stamp = (value: string) => dateTime(value, {dateStyle: "medium", timeStyle: "short"});

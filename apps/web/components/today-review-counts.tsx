@@ -123,7 +123,7 @@ function PrivateCounts({ onSelect }: Props) {
               ? t("nav.airWatch")
               : centreCopy[locale].templates[item.id][0],
     })),
-    { id: "legal", href: "/?state=unread#legal-feed", name: copy.legal },
+    { id: "legal", href: "/today?state=unread#legal-feed", name: copy.legal },
   ];
   return (
     <section

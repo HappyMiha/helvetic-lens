@@ -114,6 +114,7 @@ export function NativeAskSearchProvider({ children }: { children: ReactNode }) {
       setContext((value) => (value === next ? null : value));
     };
   }, []);
+  if (pathname === "/company") return <>{children}</>;
   return (
     <AskContext.Provider value={{ register }}>
       {children}

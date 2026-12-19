@@ -4,6 +4,7 @@ Start with [PROJECT_MAP.md](PROJECT_MAP.md) and [the single-agent main workflow]
 
 | Activity | Entry point | State |
 |---|---|---|
+| Helvetic Lens platform | [Cross-product roadmap](docs/PLATFORM_ROADMAP.md) | Catalogue live on five origins. Stage 2 introduces Today and the public company page before the root changes. |
 | Monitoring v2 | [Active backlog on main](BACKLOG_MONITORING_V2.md) | Complete feature delivery; Pollen followed by River / Lake Watch |
 | Legal Hackathon 2026 | [Preparation](docs/workstreams/HACKATHON_2026.md) | H26-06 VERIFYING — Swisscom 70B active in production; OpenAI account/API key and Supertext key pending |
 | Cloud maintenance page | [Scope and acceptance](docs/EDGE_MAINTENANCE.md) | H26-09 DONE — public artwork, root/www edge fallback, live tunnel-off test and automatic recovery verified |

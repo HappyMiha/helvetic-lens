@@ -117,7 +117,7 @@ export function InterestFeedPage() {
     const next = new URLSearchParams(query);
     for (const [key, value] of Object.entries(patch))
       value ? next.set(key, value) : next.delete(key);
-    return "/?" + next.toString();
+    return "/today?" + next.toString();
   }
   async function setReadingState(item: FeedEvent, state: string) {
     setBusy(item.event_id);
