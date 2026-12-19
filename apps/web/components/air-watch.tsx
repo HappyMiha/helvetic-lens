@@ -1023,7 +1023,7 @@ function Reader({
               {c.create}
             </button>
           )}
-          <Link href="/">{c.today}</Link>
+          <Link href="/today">{c.today}</Link>
         </div>
         {!canManage && <p>{c.readonly}</p>}
         {loading && allowed && <p role="status">{c.loading}</p>}

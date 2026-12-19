@@ -5,7 +5,7 @@
 Status **deployed on all five origins**. Human language and accessibility
 review remain open. The historical release below documents an earlier catalogue.
 
-| Product | Production source | Evidence on 19 December 2026 |
+| Product | Initial catalogue release | Evidence on 19 December 2026 |
 |---|---|---|
 | Monitoring | e2314d3913a0 | Release succeeded, healthy Web and API, public navigation bundle contains all four external destinations |
 | Pharma | ea46acd6fb5b | [Checks](https://github.com/HappyMiha/helveticlens-pharma/actions/runs/50500656248), Sites 115, /guide |
@@ -18,9 +18,9 @@ fixed public links with no-referrer. Monitoring was verified from the served
 client bundle and local rendering without accessing a private workspace.
 
 [packages/catalog](../packages/catalog) is the source for Monitoring
-(`platform`), Pharma, Legal, Finance and Legal Feed. Monitoring still opens
-the root of helveticlens.ch. Keep its existing ID and URL until the new
-Monitoring route is live. Legal Feed is a distinct destination with its
+(`platform`), Pharma, Legal, Finance and Legal Feed. Catalogue 1.1.0 points
+Monitoring at https://helveticlens.ch/today so the root can serve the public
+directory. See the [rollout sequence](PLATFORM_ROADMAP.md). Legal Feed is a distinct destination with its
 own account. Finance opens the public website, leaving the offline ledger
 and the corporate installation untouched. These IDs describe navigation,
 not API permissions, dossier kinds or SSO support.

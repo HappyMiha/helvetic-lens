@@ -322,7 +322,7 @@ function Notifications({ onNavigate }: { onNavigate: () => void }) {
       <nav className="flex flex-wrap gap-x-5">
         <Link
           className="underline min-h-11 inline-flex items-center"
-          href="/?state=unread"
+          href="/today?state=unread"
           onClick={onNavigate}
         >
           {t("nav.today")}

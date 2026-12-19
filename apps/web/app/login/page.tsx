@@ -19,6 +19,7 @@ import styles from "./login.module.css";
 import { SectionHelp } from "@/components/section-help";
 import { monitoringFirstRunCopy } from "@/lib/monitoring-first-run-copy";
 import { accountCopy } from "@/lib/account-copy";
+import { afterLogin } from "@/lib/today-navigation";
 
 export default function LoginPage() {
   const { locale, t, setLocale } = useI18n();
@@ -125,7 +126,7 @@ export default function LoginPage() {
         window.location.assign("/organization");
       } else {
         window.location.assign(
-          result.onboarding_required ? "/onboarding" : "/today",
+          result.onboarding_required ? "/onboarding" : afterLogin(window.location.hash),
         );
       }
     } catch (cause) {

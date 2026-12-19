@@ -513,7 +513,7 @@ function ShellContent({
         <nav aria-label={t("shell.primaryNavigation")} className="nav-group">
           <section className="nav-section">
             <span className="nav-heading">{t("shell.dailyWork")}</span>
-            <NavigationItem active={pathname === "/" || pathname === "/today"} href="/today">
+            <NavigationItem active={pathname === "/today"} href="/today">
               <Activity size={17} />
               {t("nav.today")}
             </NavigationItem>
@@ -650,7 +650,7 @@ function ShellContent({
           </div>
         </header>
         <nav aria-label={t("shell.mobileNavigation")} className="mobile-nav">
-          <NavigationItem active={pathname === "/" || pathname === "/today"} href="/today">
+          <NavigationItem active={pathname === "/today"} href="/today">
             <Activity size={15} />
             <span>{t("mobileNav.today")}</span>
           </NavigationItem>

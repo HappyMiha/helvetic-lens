@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useResource } from "@/lib/api";
 import { resources } from "@/lib/resource-keys";
+import { afterLogin, todayLogin } from "@/lib/today-navigation";
 import { useI18n } from "@/lib/i18n";
 
 export type AuthSession = {
@@ -58,7 +59,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   );
   const { syncUserLocale, t } = useI18n();
   const authenticationPage = pathname === "/login";
-  const publicPage = authenticationPage || pathname === "/unsubscribe" || pathname === "/company";
+  const publicPage = authenticationPage || pathname === "/unsubscribe" || pathname === "/company" || pathname === "/";
 
   useEffect(() => {
     syncUserLocale(data?.authenticated ? data.user?.locale : undefined);
@@ -67,7 +68,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!data) return;
     if (data.authentication_required && !publicPage) {
-      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+      router.replace(pathname === "/today"
+        ? todayLogin(window.location.search, window.location.hash)
+        : `/login?next=${encodeURIComponent(pathname)}`);
     } else if (data.authenticated && authenticationPage) {
       const parameters = new URLSearchParams(window.location.search);
       const invitation = parameters.get("invite");
@@ -77,7 +80,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           ? `/organization?invite=${encodeURIComponent(invitation)}`
           : data.onboarding_required
             ? "/onboarding"
-            : "/today",
+            : afterLogin(window.location.hash),
       );
     }
   }, [authenticationPage, data, pathname, publicPage, router]);

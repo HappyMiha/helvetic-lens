@@ -261,7 +261,7 @@ function LawDetailView({ id }: { id: string }) {
         resourceTag("impact-inbox", "organization"),
         resourceTag("impact-matrix", "organization"),
       );
-      router.push("/");
+      router.push("/today");
     } catch (cause) {
       setError(errorText(cause));
     } finally {
@@ -298,7 +298,7 @@ function LawDetailView({ id }: { id: string }) {
   }
   return (
     <Shell section={t("law.section")}>
-      <Link href="/" className="back-link">
+      <Link href="/today" className="back-link">
         <ArrowLeft size={14} />
         {t("law.back")}
       </Link>

@@ -544,7 +544,7 @@ function ComparisonWorkspace({ id }: { id: string }) {
   }
   return (
     <Shell section={t("compare.section")} wide>
-      <Link className="back-link" href={data ? "/laws/" + data.law_id : "/"}>
+      <Link className="back-link" href={data ? "/laws/" + data.law_id : "/today"}>
         <ArrowLeft size={14} />
         {t("evidence.back")}
       </Link>

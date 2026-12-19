@@ -1286,7 +1286,7 @@ function ActiveProfile({
         </p>
         <div className="flex gap-3 flex-wrap">
           <Button asChild>
-            <Link href="/">
+            <Link href="/today">
               {c.today}
               <ArrowRight />
             </Link>

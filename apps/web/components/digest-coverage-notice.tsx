@@ -31,7 +31,7 @@ export function DigestCoverageNotice({
       {lawLimit && <p className="mt-2 mb-0">{t("digests.impactLimit")}</p>}
       <Link
         className="inline-flex items-center min-h-11 mt-2 underline underline-offset-4"
-        href="/"
+        href="/today"
       >
         {digestInterestCopy[locale].open_list}
       </Link>

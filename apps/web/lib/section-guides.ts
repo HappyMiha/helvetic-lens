@@ -3041,7 +3041,7 @@ export const GUIDE_ROUTES: Record<string, string> = {
   "/influence": "influence",
   "/account": "account",
   "/auction-watch": "auction-watch",
-  "/": "today",
+  "/": "company",
   "/today": "today",
   "/registry": "registry",
   "/discover": "discover",

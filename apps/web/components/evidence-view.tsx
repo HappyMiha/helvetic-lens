@@ -178,7 +178,7 @@ export function EvidenceView({
         <Link
           className="back-link"
           data-registry-return={registryReturn ? "" : undefined}
-          href={registryReturn || (data?.law_id ? "/laws/" + data.law_id : "/")}
+          href={registryReturn || (data?.law_id ? "/laws/" + data.law_id : "/today")}
         >
           <ArrowLeft size={14} />
           {t(

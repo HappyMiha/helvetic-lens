@@ -1,7 +1,7 @@
 export const productDestinations = [
   { id: "pharma", name: "Pharma", href: "https://pharma.helveticlens.ch/" },
   { id: "legal", name: "Legal", href: "https://legal.helveticlens.ch/" },
-  { id: "platform", name: "Monitoring", href: "https://helveticlens.ch/" },
+  { id: "platform", name: "Monitoring", href: "https://helveticlens.ch/today" },
   { id: "finance", name: "Finance", href: "https://finance.helveticlens.ch/" },
   { id: "legal-feed", name: "Legal Feed", href: "https://legalfeed.helveticlens.ch/" },
 ] as const;

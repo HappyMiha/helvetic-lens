@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { Activity, BookOpen, FlaskConical, ReceiptText, Rss } from "lucide-react";
 import { BrandLockup } from "@/components/brand";
 import { SectionHelp } from "@/components/section-help";
@@ -81,6 +82,11 @@ function Relief() {
 
 export function Company() {
   const { locale, t } = useI18n();
+  useEffect(() => {
+    if (window.location.pathname === "/" && window.location.hash === "#legal-feed") {
+      window.location.replace("/today#legal-feed");
+    }
+  }, []);
   const copy = messages[locale];
   return (
     <main className={styles.page}>
@@ -105,7 +111,7 @@ export function Company() {
             const Icon = icons[id];
             const contents = <><Icon aria-hidden="true" size={26} /><strong>{name}</strong><span>{copy[id]}</span></>;
             return <li key={id}>{id === "platform"
-              ? <Link href="/today" prefetch={false}>{contents}</Link>
+              ? <Link href={new URL(href).pathname} prefetch={false}>{contents}</Link>
               : <a href={href} rel="noreferrer" referrerPolicy="no-referrer">{contents}</a>}
             </li>;
           })}

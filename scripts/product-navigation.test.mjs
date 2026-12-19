@@ -51,11 +51,24 @@ const { ProductDestinations } = require(
 const { productNavigationCopy, productDestinations } = require(
   resolve("apps/web/lib/product-navigation.ts"),
 );
+const { todayDestination, todayLogin, afterLogin } = require(
+  resolve("apps/web/lib/today-navigation.ts"),
+);
+test("old feed links preserve filters and anchors through sign-in without transferring unrelated fields", () => {
+  const query = "?event=ev1&period=week&state=unread&cursor=a%2Bb&limit=10";
+  const login = todayLogin(query + "&secret=private", "#legal-feed");
+  assert.equal(login.split("#")[0], "/login?next=%2Ftoday");
+  assert.doesNotMatch(login, /secret|private/);
+  assert.equal(afterLogin(new URL(login, "https://helveticlens.ch").hash), "/today" + query + "#legal-feed");
+  assert.equal(todayDestination(new URLSearchParams("utm_campaign=public")), "/today");
+  assert.equal(afterLogin("#feed=https%3A%2F%2Fexample.org"), "/today");
+  assert.equal(afterLogin(""), "/today");
+});
 test("product navigation preserves the current tab and never carries private context to another origin", () => {
   const destinations = {
     pharma: "https://pharma.helveticlens.ch/",
     legal: "https://legal.helveticlens.ch/",
-    platform: "https://helveticlens.ch/",
+    platform: "https://helveticlens.ch/today",
     finance: "https://finance.helveticlens.ch/",
     "legal-feed": "https://legalfeed.helveticlens.ch/",
   };

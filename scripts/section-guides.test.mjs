@@ -49,10 +49,10 @@ test("every actual page route has a specific complete guide", async () => {
     "Orphan guide no longer corresponds to a page",
   );
 });
-test("legacy and canonical Today routes share help without replacing Monitoring Centre", () => {
+test("company and Today routes have separate guides from Monitoring Centre", () => {
   const today = guideForPath("/today?state=unread#legal-feed");
   assert.equal(today.id, "today");
-  assert.equal(guideForPath("/"), today);
+  assert.equal(guideForPath("/"), guideForPath("/company"));
   assert.equal(guideForPath("/company").id, "company");
   assert.notEqual(guideForPath("/monitoring").id, today.id);
 });

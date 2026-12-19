@@ -827,7 +827,7 @@ export function Workspace({
                   {t("activity.emptyBody")}
                 </p>
                 <Button asChild variant="outline">
-                  <Link href="/">
+                  <Link href="/today">
                     {t("activity.openWatchlist")}
                     <ArrowRight />
                   </Link>

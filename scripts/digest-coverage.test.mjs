@@ -8,13 +8,13 @@ for (const locale of ["de-CH", "fr-CH", "it-CH", "rm-CH", "en-CH"]) {
     const html = render({ events: [], truncated: true });
     assert.match(html, /data-digest-coverage="limited"/);
     assert.match(html, /50/);
-    assert.match(html, /href="\/"/);
+    assert.match(html, /href="\/today"/);
     assert.doesNotMatch(html, /digests\.|\{(?:count|shown|total)\}/);
   });
   test(`${locale}: law-only overflow is visible without claiming 50 event overflow`, () => {
     const html = render({ events: [{ impacts_truncated: true }], truncated: false });
     assert.match(html, /data-digest-coverage="limited"/);
-    assert.match(html, /href="\/"/);
+    assert.match(html, /href="\/today"/);
     assert.doesNotMatch(html, /50|digests\./);
   });
   test(`${locale}: combined overflow exposes both limits with one clear destination`, () => {
@@ -30,7 +30,7 @@ for (const locale of ["de-CH", "fr-CH", "it-CH", "rm-CH", "en-CH"]) {
   test(`${locale}: offline source-only preview explains unavailable AI without inventing overflow`, () => {
     const html = render({ events: [], ai_runtime_unverified: true, severity_filter_deferred: false });
     assert.match(html, /data-digest-runtime="unverified"/);
-    assert.match(html, /href="\/"/);
+    assert.match(html, /href="\/today"/);
     assert.equal((html.match(/<p[ >]/g) || []).length, 1);
     assert.doesNotMatch(html, /50|digests\.|runtime_unavailable|filter_deferred/);
   });

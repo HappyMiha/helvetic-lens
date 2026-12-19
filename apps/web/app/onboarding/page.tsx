@@ -132,7 +132,7 @@ function Guide() {
   const choices = [
     { action: "topic" as const, href: "/topics", icon: Radar },
     { action: "law" as const, href: "/discover", icon: FileSearch },
-    { action: "explore" as const, href: "/", icon: Compass },
+    { action: "explore" as const, href: "/today", icon: Compass },
   ];
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6" data-onboarding-guide>
@@ -210,7 +210,7 @@ function Guide() {
             variant="outline"
             disabled={Boolean(busy)}
             data-onboarding-later
-            onClick={() => void choose("later", "/")}
+            onClick={() => void choose("later", "/today")}
           >
             {t("gettingStarted.later")}
           </Button>
@@ -303,7 +303,7 @@ function Guide() {
                     resource.data.organization_setup.active_topic,
                 ],
                 ["notifications", "/digests", null],
-                ["evidence", "/", null],
+                ["evidence", "/today", null],
               ].map(([step, href, exists], index) => (
                 <li key={String(step)} className="rounded-xl border p-4">
                   <Link
