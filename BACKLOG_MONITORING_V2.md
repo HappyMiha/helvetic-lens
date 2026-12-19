@@ -138,6 +138,8 @@ two independent builds/repositories and verified production URLs. Evidence:
 
 **Native reading themes — 1.23 DONE:** [Complete recorded overview](BACKLOG_MONITORING_V2_RELEASE_HISTORY.md).
 
+**MV2-002/024 IN PROGRESS:** [Five products](docs/PRODUCT_NAVIGATION.md).
+
 **Shared product navigation — 1.22 DONE:** [Complete recorded overview](BACKLOG_MONITORING_V2_RELEASE_HISTORY.md).
 
 **Whole-dossier retrieval — 1.21 DONE:** [Complete recorded overview](BACKLOG_MONITORING_V2_RELEASE_HISTORY.md).
@@ -2073,10 +2075,7 @@ production acceptance in [Reading themes](docs/PRODUCT_READING_THEMES.md).
 Existing navigation remains DONE; the broader journey/human gates stay open.
 
 
-**Completed scoped product contribution, 28 September:** shared product
-navigation and native Brandbook frame are DONE under the scope and exact
-production acceptance in [Shared product navigation](docs/PRODUCT_NAVIGATION.md).
-Broader human and full-page acceptance remains open.
+**28 September:** Navigation and native Brandbook DONE in 1.22. [Five-product navigation](docs/PRODUCT_NAVIGATION.md) IN PROGRESS. Human and full-page review open.
 
 **Status:** IN PROGRESS · **Priority:** P0 · **Owner:** Product + UX · **Size:** M
 
@@ -3420,10 +3419,7 @@ production acceptance in [Reading themes](docs/PRODUCT_READING_THEMES.md).
 Existing navigation remains DONE; browser/human/language gates stay open.
 
 
-**Completed scoped product contribution, 28 September:** shared product
-navigation and native Brandbook frame are DONE under the scope and exact
-production acceptance in [Shared product navigation](docs/PRODUCT_NAVIGATION.md).
-Broader human and full-page acceptance remains open.
+**28 September:** Navigation and native Brandbook DONE in 1.22. [Five-product navigation](docs/PRODUCT_NAVIGATION.md) IN PROGRESS. Human and full-page review open.
 
 **Status:** IN PROGRESS · **Priority:** P0 · **Owner:** UX + Frontend + Language reviewers · **Size:** L
 

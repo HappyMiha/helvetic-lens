@@ -1,5 +1,56 @@
 # Shared product navigation and native identity
 
+## Five-product catalogue · MV2-002 and MV2-024
+
+Status **IN PROGRESS**. Local validation is separate from production and
+human acceptance. The deployment instructions below the historical heading
+are release evidence only.
+
+[packages/catalog](../packages/catalog) is the source for Monitoring
+(`platform`), Pharma, Legal, Finance and Legal Feed. Monitoring still opens
+the root of helveticlens.ch. Keep its existing ID and URL until the new
+Monitoring route is live. Legal Feed is a distinct destination with its
+own account. Finance opens the public website, leaving the offline ledger
+and the corporate installation untouched. These IDs describe navigation,
+not API permissions, dossier kinds or SSO support.
+
+### Updating a product
+
+1. Edit [index.ts](../packages/catalog/index.ts) for IDs, public URLs, names
+   and five translations. Update the explicit URL expectations in the Core
+   and product tests when changing destinations. Version the source package
+   with the change. [react.tsx](../packages/catalog/react.tsx) and
+   [navigation.css](../packages/catalog/navigation.css) own the shared view.
+2. Use Node 24 from helvetic-lens with the other repositories checked out
+   alongside it. Run `npm run catalog:sync`, review each diff, then run
+   `npm run catalog:check`. To update or check just one checkout, append
+   `-- helveticlens-legal`, `-- helveticlens-pharma`, `-- legal-feed` or
+   `-- helveticlens-finance`. Check mode exits nonzero on drift and never writes.
+3. The Core web app imports the package source directly. Each other React
+   app checks in the same source under `vendor/catalog` and supplies React
+   and lucide-react. Import the CSS once in the layout. Pass the current ID
+   and translated copy to ProductDestinations. Keep overrides in the host.
+   Finance checks in the generated HTML between the catalogue markers.
+   Its existing language selector updates the labels, including the rm alias.
+4. Run `node --test scripts/product-navigation.test.mjs`, the Core build and
+   typecheck, each client's own checks and a Finance language switch. Release
+   each verified snapshot independently. Roll back a client by restoring its
+   previous complete snapshot. No live catalogue endpoint, npm registry
+   publication or sibling checkout is required during application builds.
+
+### Acceptance
+
+Local checks covered one current non-link, four distinct public links with
+new-tab and no-referrer attributes, all 25 product/language combinations,
+and snapshot parity. The Core build and typecheck and both dossier client
+test suites passed on Linux. Both dossier clients passed lint, typecheck and
+build on Windows. Legal Feed passed typecheck, build, landing-page rendering
+in four locales and delivery tests. Its existing lint errors remain in the
+authentication, feed limits and landing pages. Offline Chrome checks on the
+Finance site covered all five languages at 320 and 1280 pixels.
+
+## Historical release 1.22
+
 Status: DONE — scoped visual continuation / release 1.22, with local and exact
 production acceptance. Scope,
 dependencies, readiness and acceptance were recorded before implementation in

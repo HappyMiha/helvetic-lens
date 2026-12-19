@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./native-brand.css";
+import "../../../packages/catalog/navigation.css";
 import "./reading-themes.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { THEME_BOOTSTRAP } from "@/lib/theme-preference";

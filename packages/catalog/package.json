@@ -1,0 +1,14 @@
+{
+  "name": "@helveticlens/catalog",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./index.ts",
+    "./react": "./react.tsx",
+    "./navigation.css": "./navigation.css"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.500.0",
+    "react": "^19.0.0"
+  }
+}
